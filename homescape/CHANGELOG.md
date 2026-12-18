@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.1
+
+- **Install through HACS** ([#28](https://github.com/muratozturkdev/homescape/pull/28)): on Container and Core, HACS
+  installs and updates Homescape as an integration that adds the Homescape sidebar panel. See
+  [docs/home-assistant.md](https://github.com/muratozturkdev/homescape/blob/main/docs/home-assistant.md).
+- When Homescape cannot start, the page now says which browsers it needs (Chrome 111, Safari 16.4, Firefox 128) and
+  which one it is running in ([#27](https://github.com/muratozturkdev/homescape/issues/27)). In the Home Assistant app
+  on Android that is Android System WebView, which must be as new.
+
 ## 0.6.0
 
 - **Start from a floor plan** (beta, [#23](https://github.com/muratozturkdev/homescape/pull/23),
