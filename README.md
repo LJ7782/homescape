@@ -89,8 +89,9 @@ the top-right menu, choose **Repositories** and add:
 https://github.com/muratozturkdev/homescape
 ```
 
-Install **Homescape**, start it and open it from the sidebar. On installations without apps (Container, Core), copy
-the built files to `/config/www/homescape` and add a Webpage dashboard. Both ways are described in
+Install **Homescape**, start it and open it from the sidebar. On installations without apps (Container, Core), install
+it through [HACS](https://hacs.xyz) as a custom repository of the type **Integration**, or copy the built files to
+`/config/www/homescape` and add a Webpage dashboard. All three ways are described in
 [docs/home-assistant.md](docs/home-assistant.md).
 
 ### Standalone or for development

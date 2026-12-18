@@ -1,0 +1,10 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Homescape",
+        "description": "Homescape'i kenar çubuğuna ekler: evin canlı bir 3D bebek evi olarak. Home Assistant girişini kullanır, ayarlanacak bir şey yok."
+      }
+    }
+  }
+}

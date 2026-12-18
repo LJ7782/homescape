@@ -1,13 +1,13 @@
 # Running Homescape inside Home Assistant
 
 Homescape can open from Home Assistant's sidebar. Inside Home Assistant it reuses the frontend's own login: there is no
-second sign-in and Homescape never stores a token. Pick one of the two ways below.
+second sign-in and Homescape never stores a token. Pick one of the three ways below.
 
-| | App (ingress) | Files in `/config/www` + Webpage dashboard |
-| --- | --- | --- |
-| Works on | Home Assistant OS, Supervised | Every installation (also Container and Core) |
-| Updates | From the Apps page | Copy the new build over the old one |
-| Sidebar entry | Automatic ("Homescape"), for every user | You add a Webpage dashboard |
+| | App (ingress) | HACS integration | Files in `/config/www` + Webpage dashboard |
+| --- | --- | --- | --- |
+| Works on | Home Assistant OS, Supervised | Every installation with [HACS](https://hacs.xyz) (also Container and Core) | Every installation (also Container and Core) |
+| Updates | From the Apps page | From HACS | Copy the new build over the old one |
+| Sidebar entry | Automatic ("Homescape"), for every user | Automatic ("Homescape"), for every user | You add a Webpage dashboard |
 
 Apps were called add-ons before Home Assistant 2026.2.
 
@@ -34,7 +34,26 @@ Copy the `homescape/` folder to `/addons/homescape/` on the Home Assistant machi
 on the Install app page; the app appears under **Local apps**. With `homescape/www/` present the app uses those files and
 does not build anything.
 
-## Option 2: files in /config/www and a Webpage dashboard
+## Option 2: HACS integration
+
+For installations without apps (Container, Core) that have [HACS](https://hacs.xyz):
+
+1. In HACS open the top-right menu, choose **Custom repositories**, add the address of this repository with the type
+   **Integration** and close the dialog.
+2. Search HACS for **Homescape**, open it and select **Download**.
+3. Restart Home Assistant.
+4. Go to **Settings > Devices & services > Add integration**, search for **Homescape** and confirm. **Homescape**
+   appears in the sidebar.
+
+HACS downloads `homescape.zip` from the latest release: the integration (`custom_components/homescape/`) with the built
+web app in its `www/` folder. The integration serves the app at `/homescape_files/` and adds the sidebar panel; removing
+the integration removes the panel. Like files in `/config/www`, the app's files are served without authentication, but
+your data is only loaded over the authenticated connection.
+
+To build the zip yourself: `npm install && npm run build:hacs` (the file is `dist-hacs/homescape.zip`). Unzip it into
+`/config/custom_components/homescape/` and continue with step 3.
+
+## Option 3: files in /config/www and a Webpage dashboard
 
 1. Download `homescape-<version>-www.zip` from the [latest release](https://github.com/muratozturkdev/homescape/releases/latest)
    and unzip it, or build the app yourself: `npm install && npm run build` (the files are in `dist/`).

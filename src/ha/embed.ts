@@ -24,5 +24,5 @@ export function hostConnection(): Promise<{ auth: Auth; conn: Connection }> | nu
   }
 }
 
-/** Homescape is served by Home Assistant itself (/local/..., an app's ingress path or HACS files) */
-export const servedByHomeAssistant = () => /^\/(local|api\/hassio_ingress|hacsfiles)\//.test(location.pathname)
+/** Homescape is served by Home Assistant itself (/local/..., an app's ingress path, HACS files or the HACS integration) */
+export const servedByHomeAssistant = () => /^\/(local|api\/hassio_ingress|hacsfiles|homescape_files)\//.test(location.pathname)

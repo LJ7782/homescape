@@ -1,0 +1,10 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Homescape",
+        "description": "将 Homescape 添加到侧边栏：把你的家变成实时的 3D 娃娃屋。它使用你的 Home Assistant 登录，无需任何设置。"
+      }
+    }
+  }
+}

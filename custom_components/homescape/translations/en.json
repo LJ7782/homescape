@@ -1,0 +1,10 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Homescape",
+        "description": "Adds Homescape to the sidebar: your home as a live 3D dollhouse. It uses your Home Assistant login, there is nothing to set up."
+      }
+    }
+  }
+}

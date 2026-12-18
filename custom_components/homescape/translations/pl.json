@@ -1,0 +1,10 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Homescape",
+        "description": "Dodaje Homescape do paska bocznego: Twój dom jako żywy domek dla lalek 3D. Używa Twojego logowania do Home Assistant, nie trzeba niczego konfigurować."
+      }
+    }
+  }
+}

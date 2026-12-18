@@ -1,0 +1,10 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Homescape",
+        "description": "Ajoute Homescape à la barre latérale : votre maison en maison de poupée 3D vivante. Il utilise votre connexion Home Assistant, il n'y a rien à configurer."
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Homescape",
+        "description": "Homescape를 사이드바에 추가해요. 집을 실시간 3D 인형의 집으로 보여 줘요. Home Assistant 로그인을 그대로 사용하므로 설정할 것이 없어요."
+      }
+    }
+  }
+}

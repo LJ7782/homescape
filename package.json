@@ -30,6 +30,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "build:app": "npm run build && node scripts/copy-app.mjs",
+    "build:hacs": "npm run build && node scripts/build-hacs.mjs",
     "build:site": "tsc -b && vite build --mode site --outDir dist-site",
     "dev:site": "vite --mode site",
     "lint": "oxlint",

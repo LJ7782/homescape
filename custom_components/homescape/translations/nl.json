@@ -1,0 +1,10 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Homescape",
+        "description": "Voegt Homescape toe aan de zijbalk: je huis als levend 3D-poppenhuis. Het gebruikt je Home Assistant-aanmelding, er is niets in te stellen."
+      }
+    }
+  }
+}

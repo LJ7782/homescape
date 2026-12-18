@@ -1,0 +1,10 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Homescape",
+        "description": "Añade Homescape a la barra lateral: tu casa como una casa de muñecas 3D en vivo. Usa tu inicio de sesión de Home Assistant, no hay nada que configurar."
+      }
+    }
+  }
+}

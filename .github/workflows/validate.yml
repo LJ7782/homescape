@@ -1,0 +1,25 @@
+name: Validate integration
+
+# Checks the HACS integration (custom_components/homescape, hacs.json) with Home Assistant's and HACS's own validators
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  hassfest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: home-assistant/actions/hassfest@master
+
+  hacs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: hacs/action@main
+        with:
+          category: integration
+          # Checks for the HACS default list (brand images, topics, issues turned on): not needed as a custom repository,
+          # and forks have issues off by default
+          ignore: brands topics issues

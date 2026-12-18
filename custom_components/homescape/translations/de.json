@@ -1,0 +1,10 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Homescape",
+        "description": "Fügt Homescape zur Seitenleiste hinzu: dein Zuhause als lebendiges 3D-Puppenhaus. Es nutzt deine Home-Assistant-Anmeldung, es gibt nichts einzurichten."
+      }
+    }
+  }
+}

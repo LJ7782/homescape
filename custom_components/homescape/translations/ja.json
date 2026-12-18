@@ -1,0 +1,10 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Homescape",
+        "description": "Homescape をサイドバーに追加します。あなたの家をライブの3Dドールハウスとして表示します。Home Assistant のログインをそのまま使うので、設定は不要です。"
+      }
+    }
+  }
+}
