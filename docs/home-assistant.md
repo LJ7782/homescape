@@ -66,6 +66,14 @@ To build the zip yourself: `npm install && npm run build:hacs` (the file is `dis
 Files under `/config/www` are served without authentication: anyone who can reach your Home Assistant can download the
 app's code, but not your data. Your entities, areas and plan are only loaded over the authenticated connection.
 
+## Browsers
+
+Homescape needs a recent browser: Chrome or Edge 111, Safari 16.4 or Firefox 128 or newer, with WebGL 2 for the 3D view.
+On Android the Home Assistant app shows it in **Android System WebView**, which must be as new, and it is often older
+than Chrome on the same phone. If Homescape says it could not start there, update Android System WebView (from Google
+Play or your phone maker's app store), pick a newer one under **Settings > Developer options > WebView implementation**
+where your phone offers it, or open Home Assistant in Chrome and add it to the home screen.
+
 ## How the connection works
 
 - **Inside the Home Assistant frontend** (app panel or Webpage dashboard), Homescape runs in a same-origin iframe and uses

@@ -92,7 +92,8 @@ https://github.com/muratozturkdev/homescape
 Install **Homescape**, start it and open it from the sidebar. On installations without apps (Container, Core), install
 it through [HACS](https://hacs.xyz) as a custom repository of the type **Integration**, or copy the built files to
 `/config/www/homescape` and add a Webpage dashboard. All three ways are described in
-[docs/home-assistant.md](docs/home-assistant.md).
+[docs/home-assistant.md](docs/home-assistant.md). Homescape needs a recent browser (Chrome 111, Safari 16.4 or
+Firefox 128 or newer); in the Home Assistant app on Android that is Android System WebView.
 
 ### Standalone or for development
 

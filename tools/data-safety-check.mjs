@@ -373,7 +373,8 @@ const NOT_PLAN = 'This file is not a Homescape plan.'
   await q.goto(BASE)
   const failed = await q.waitForSelector('#boot-failed', { timeout: 15000 }).then(() => true, () => false)
   const message = failed ? await q.locator('#boot-failed').innerText() : ''
-  ok(failed && message.includes('Homescape could not start in this browser'), `When the app's code cannot load the page says so instead of staying blank (${message.split('\n').pop()})`)
+  ok(failed && message.includes('Homescape could not start in this browser') && message.includes('Chrome 111') && /This browser: Chrome \d+/.test(message),
+    `When the app's code cannot load the page says so instead of staying blank, with the browsers it needs and this one (${message.split('\n').pop()})`)
   await ctx2.close()
 }
 
