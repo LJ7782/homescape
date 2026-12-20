@@ -2255,5 +2255,11 @@
  "{room}: press Enter to select it.": "{room}: naciśnij Enter, aby wybrać.",
  "{value}%": "{value}%",
  "Ø {d} · can be oval": "Ø {d} · może być owalny",
- "⌥ or ⇧ + left drag": "⌥ lub ⇧ + przeciągnięcie lewym przyciskiem"
+ "⌥ or ⇧ + left drag": "⌥ lub ⇧ + przeciągnięcie lewym przyciskiem",
+  "gathers to the sides": "zbiera się po bokach",
+  "rolls down from the top": "opada z góry",
+  "sheer and opaque bands": "przezroczyste i nieprzezroczyste paski",
+  "tilting slats": "uchylne listwy",
+  "Curtain opening": "Otwarcie zasłony",
+  "Local preview only": "Tylko podgląd lokalny (nie wysłano do Home Assistant)"
 }

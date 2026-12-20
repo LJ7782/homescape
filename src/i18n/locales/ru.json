@@ -2255,5 +2255,11 @@
  "{room}: press Enter to select it.": "{room}: нажмите Enter, чтобы выбрать.",
  "{value}%": "{value} %",
  "Ø {d} · can be oval": "Ø {d} · может быть овальным",
- "⌥ or ⇧ + left drag": "⌥ или ⇧ + перетаскивание левой кнопкой"
+ "⌥ or ⇧ + left drag": "⌥ или ⇧ + перетаскивание левой кнопкой",
+  "gathers to the sides": "собирается по бокам",
+  "rolls down from the top": "опускается сверху",
+  "sheer and opaque bands": "прозрачные и непрозрачные полосы",
+  "tilting slats": "поворотные ламели",
+  "Curtain opening": "Открытие шторы",
+  "Local preview only": "Только локальный предпросмотр (не отправляется в Home Assistant)"
 }

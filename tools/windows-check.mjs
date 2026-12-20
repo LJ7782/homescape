@@ -382,6 +382,55 @@ await p.evaluate(() => {
 await p.waitForTimeout(1500)
 await p.screenshot({ path: 'shots/windows-garage-double.png' })
 
+// --- Window coverings: ready-made curtain cards in the item bar and the opening control on the window card ---
+await p.evaluate(() => {
+  const h = window.__homescape
+  h.getState().layout.setLayout({
+    version: 1,
+    levels: [
+      {
+        id: 'lvl',
+        name: 'Ground floor',
+        elevation: 0,
+        rooms: [{ id: 'living', name: 'Living room', floor: 'wood', x: 0, z: 0, w: 5, d: 4 }],
+        items: [{ id: 'wc', kind: 'window', x: 1.4, z: 0.21, rot: 0, variant: 'curtain' }],
+      },
+    ],
+  })
+  h.setMode('edit')
+  h.focusRoom('living')
+  h.select(null)
+})
+await settle()
+await p.getByRole('button', { name: 'Doors and windows' }).first().click()
+await settle()
+const barCover = await p.textContent('body')
+ok(/Drapes/.test(barCover) && /gathers to the sides/.test(barCover), 'The item bar offers a Drapes card')
+ok(/Roller blind/.test(barCover) && /rolls down from the top/.test(barCover), 'The item bar offers a Roller blind card')
+ok(/Zebra blind/.test(barCover) && /sheer and opaque bands/.test(barCover), 'The item bar offers a Zebra blind card')
+ok(/Venetian blind/.test(barCover) && /tilting slats/.test(barCover), 'The item bar offers a Venetian blind card')
+
+await p.evaluate(() => window.__homescape.select({ type: 'item', id: 'wc' }))
+await p.waitForSelector('#cover-wc')
+await settle()
+let coverCard = await p.textContent('#side-panel')
+ok(/Curtain opening/.test(coverCard) && /Local preview only/.test(coverCard), 'An unbound curtain card has a local opening preview')
+await p.locator('#cover-wc').fill('0')
+await settle()
+ok(/0%/.test(await p.textContent('#side-panel')), 'The local preview closes the curtain to 0%')
+await p.locator('#cover-wc').fill('100')
+await settle()
+ok(/100%/.test(await p.textContent('#side-panel')), 'The local preview opens the curtain to 100%')
+
+await p.evaluate(() => {
+  const h = window.__homescape
+  h.setEntity({ entity_id: 'cover.test_curtain', state: 'open', attributes: { friendly_name: 'Test curtain', current_position: 40 } })
+  h.getState().layout.updateItem('wc', { extras: ['cover.test_curtain'] })
+})
+await settle()
+coverCard = await p.textContent('#side-panel')
+ok(/40%/.test(coverCard) && !/Local preview only/.test(coverCard), 'A bound cover motor drives the opening from Home Assistant')
+
 ok(errors.length === 0, `No page errors (${errors.slice(0, 3).join(' / ')})`)
 await b.close()
 console.log(failures ? `\n${failures} check(s) failed` : '\nAll window checks passed')

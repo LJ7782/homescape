@@ -1,9 +1,12 @@
 import { ArrowLeftRight, Building, Check, ChevronDown, ChevronUp, PanelBottomOpen, Compass, Copy, PersonStanding, Power, Fish, Group, History, House, Lightbulb, Link, Minus, Pencil, Plus, RotateCcw, RotateCw, Search, SquarePlus, Trash2, TriangleAlert, WandSparkles, X } from 'lucide-react'
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
-import { canToggle, toggle, turnOffAll } from '@/ha/actions'
+import { canToggle, coverCommand, setCoverPosition, toggle, turnOffAll } from '@/ha/actions'
 import { friendlyName, isActive, relativeTime, stateLabel } from '@/ha/derive'
 import { useHa } from '@/ha/store'
+import type { HassEntity } from '@/ha/types'
 import { bindingsOf, boundAnywhere, emitsLight, isBound, ledOf, ledSource } from '@/model/bindings'
+import { coverState, defaultCoverPos } from '@/model/coverState'
+import { useCoverPreview } from '@/model/coverPreview'
 import { localDomain } from '@/model/localDevices'
 import { BEAM, BODY_COLORS, CATALOG, CONSOLE_LEN, consoleModel, GARAGE_DOOR, gardenLightDimensions, HINGED_DOOR, isSlidingDoor, isWallOpening, ITEM_PRESETS, OPENING_DOOR_H, OPENING_FULL_H, OPTIONS, RESIZABLE, RESIZABLE2, SLIDING_DOOR, sizeOf, TOP_COLORS, WALL_OPENING } from '@/model/catalog'
 import { kindFor, modelName, variantFor } from '@/model/generate'
@@ -1275,6 +1278,50 @@ function UtilityCoverOptions({ item }: { item: Item }) {
   )
 }
 
+/**
+ * Opening control of a window covering. With a bound cover motor the position is sent to Home Assistant; without one it
+ * is a local preview on this screen only (model/coverPreview.ts), like switching an unbound light. Both drive the same
+ * animation in kit/devices.tsx > Shade, and the same daylight reduction in roomLights.ts.
+ */
+function CoverControls({ item }: { item: Item }) {
+  const entities = useHa((s) => s.entities)
+  const preview = useCoverPreview((s) => s.pos[item.id])
+  const variant = item.variant ?? 'curtain'
+  const cover = bindingsOf(item)
+    .map((id) => entities[id])
+    .find((e): e is HassEntity => Boolean(e) && e!.entity_id.startsWith('cover.'))
+  const state = coverState({ related: cover ? [cover] : [] })
+  if (item.kind !== 'window' || variant === 'none') return null
+  const value = state?.pos ?? preview ?? defaultCoverPos(variant)
+  const set = (v: number) => {
+    if (cover) void setCoverPosition(cover, v)
+    else useCoverPreview.getState().set(item.id, v)
+  }
+  const command = (cmd: 'open_cover' | 'close_cover' | 'stop_cover') => {
+    if (cover) void coverCommand(cover, cmd)
+    else if (cmd !== 'stop_cover') useCoverPreview.getState().set(item.id, cmd === 'open_cover' ? 100 : 0)
+  }
+  return (
+    <div className="grid gap-1.5">
+      <span className="flex justify-between text-[12px] font-semibold text-ink-2">
+        <label htmlFor={`cover-${item.id}`}>{t('Curtain opening')}</label>
+        <span className="font-mono tabular-nums text-ink">{t('{value}%', { value: Math.round(value) })}</span>
+      </span>
+      <input id={`cover-${item.id}`} type="range" min={0} max={100} step={1} value={Math.round(value)} onChange={(e) => set(Number(e.target.value))} />
+      <div className="flex gap-1.5">
+        <button type="button" className={seg(value >= 99)} onClick={() => command('open_cover')}>{tc('action', 'Open')}</button>
+        {cover && (
+          <button type="button" className={seg(false)} onClick={() => command('stop_cover')}>
+            {t('Stop')}
+          </button>
+        )}
+        <button type="button" className={seg(value <= 1)} onClick={() => command('close_cover')}>{t('Close')}</button>
+      </div>
+      <p className="text-[11px] text-ink-3">{cover ? `${friendlyName(cover)} · ${t('Connected')}` : `${t('Not connected')} · ${t('Local preview only')}`}</p>
+    </div>
+  )
+}
+
 function ItemEdit({ item, room }: { item: Item; room?: Room }) {
   const { updateItem, deleteItem, duplicateItem, select } = useLayout.getState()
   const entity = useHa((s) => (item.entityId ? s.entities[item.entityId] : undefined))
@@ -1308,6 +1355,7 @@ function ItemEdit({ item, room }: { item: Item; room?: Room }) {
         <MountHeight item={item} />
         <CameraMountOptions item={item} />
         <FurnitureOptions item={item} />
+        <CoverControls item={item} />
         <UtilityCoverOptions item={item} />
         <LightIntensity item={item} />
         <BeamAngle item={item} />

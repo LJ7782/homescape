@@ -2255,5 +2255,11 @@
  "{room}: press Enter to select it.": "{room}: seçmek için Enter tuşuna bas.",
  "{value}%": "%{value}",
  "Ø {d} · can be oval": "Ø {d} · oval de olur",
- "⌥ or ⇧ + left drag": "⌥ ya da ⇧ + sol sürükle"
+ "⌥ or ⇧ + left drag": "⌥ ya da ⇧ + sol sürükle",
+  "gathers to the sides": "yanlara toplanır",
+  "rolls down from the top": "yukarıdan aşağı iniyor",
+  "sheer and opaque bands": "şeffaf ve opak şeritler",
+  "tilting slats": "eğilebilir lameller",
+  "Curtain opening": "Perde açıklığı",
+  "Local preview only": "Yalnızca yerel önizleme (Home Assistant'a gönderilmez)"
 }

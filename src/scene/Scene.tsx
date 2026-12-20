@@ -6,6 +6,7 @@ import { SoundScape } from '@/audio/SoundScape'
 import { useHa } from '@/ha/store'
 import { activeLevel, FLOOR_H, useLayout } from '@/model/layoutStore'
 import { localEntity, useLocalDevices } from '@/model/localDevices'
+import { useCoverPreview } from '@/model/coverPreview'
 import { usePlacement } from '@/model/placement'
 import type { HassEntity } from '@/ha/types'
 import type { Item, Level, Room } from '@/model/types'
@@ -490,14 +491,15 @@ function RoomLightSync({ night, real }: { night: boolean; real: RealSun | null }
   // A flat's street lamps and garden lights are down on the street (model/apartment.ts)
   const street = useLayout((s) => streetFloors(s.layout, activeLevel(s)) * FLOOR_H)
   const entities = useHa((s) => s.entities)
-  // Unbound items switched on here (model/localDevices.ts)
+  // Unbound items switched on here (model/localDevices.ts) and locally opened coverings (model/coverPreview.ts)
   const local = useLocalDevices((s) => s.on)
+  const coverPreview = useCoverPreview((s) => s.pos)
   const invalidate = useThree((s) => s.invalidate)
   useEffect(() => {
     const sky = real && !night ? { level: real.level, sun: real.dir, strength: real.strength } : undefined
-    setRoomLights(level ? computeRoomLights(level, entities, night, sky, street, local) : [])
+    setRoomLights(level ? computeRoomLights(level, entities, night, sky, street, local, coverPreview) : [])
     invalidate()
-  }, [level, entities, night, real, street, local, invalidate])
+  }, [level, entities, night, real, street, local, coverPreview, invalidate])
   return null
 }
 

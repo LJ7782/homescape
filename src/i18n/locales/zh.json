@@ -2255,5 +2255,11 @@
  "{room}: press Enter to select it.": "{room}:按 Enter 选择。",
  "{value}%": "{value}%",
  "Ø {d} · can be oval": "Ø {d} · 也可做成椭圆",
- "⌥ or ⇧ + left drag": "⌥ 或 ⇧ + 左键拖动"
+ "⌥ or ⇧ + left drag": "⌥ 或 ⇧ + 左键拖动",
+  "gathers to the sides": "向两侧收拢",
+  "rolls down from the top": "从顶部放下",
+  "sheer and opaque bands": "透光与遮光条纹相间",
+  "tilting slats": "叶片角度可调",
+  "Curtain opening": "窗帘开合",
+  "Local preview only": "仅本地预览（未发送到 Home Assistant）"
 }

@@ -2,8 +2,9 @@ import { Billboard } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
-import { deviceClass, domainOf, friendlyName, isActive, lightColor, lightLevel, num } from '@/ha/derive'
+import { deviceClass, domainOf, friendlyName, isActive, lightColor, lightLevel } from '@/ha/derive'
 import { isSocketEntity, SOCKET_DOMAINS, socketCount } from '@/model/bindings'
+import { coverState, defaultCoverPos } from '@/model/coverState'
 import { isSashSensor, sashesOpen } from '@/model/sashes'
 import { BEAM, consoleModel, hingedDoorWidth, OPENING_DOOR_H, OPENING_FULL_H, STRIP_PITCH, STRIP_WALL_Y, stripWidth, WALL_OPENING, WINDOW_BOTTOM, windowSize } from '@/model/catalog'
 import { APERTURE_INSET, inRoom, roomAt, WALL_CUT_H, WALL_H, WALL_IN, WALL_INNER_H, wallRuns, HALF_WALL_H, type Side } from '@/model/geometry'
@@ -1583,15 +1584,6 @@ function HingedDoor({ v }: P) {
   )
 }
 
-/** Window covering motor bound to the window (cover; main or related): opening % (current_position) and slat tilt % (current_tilt_position). */
-function coverOf(v: Visual) {
-  const e = v.domain === 'cover' ? { state: v.state, attributes: v.attrs } : v.related.find((x) => domainOf(x.entity_id) === 'cover')
-  if (!e) return null
-  const st = e.state
-  const pos = num(e.attributes.current_position) ?? (st === 'open' || st === 'opening' ? 100 : st === 'closing' ? 50 : 0)
-  return { pos: Math.min(100, Math.max(0, pos)), tilt: num(e.attributes.current_tilt_position) }
-}
-
 /** Whether the window sash is open: from a bound window/opening sensor (a cover motor does not open the sash). */
 function sashOpen(v: Visual) {
   const contact = (dc: string) => dc === '' || ['window', 'opening', 'door'].includes(dc)
@@ -1663,10 +1655,11 @@ const darker = (hex: string, k = 0.82) => `#${new THREE.Color(hex).multiplyScala
  */
 function Shade({ v, W, B, T, yoff }: P & { W: number; B: number; T: number; yoff: number }) {
   const type = v.opts.variant ?? 'curtain'
-  const cover = coverOf(v)
+  // A bound motor drives the covering; without one the local preview (Inspector) supplies the same 0-100 position.
+  const cover = coverState(v) ?? (v.coverPreview != null ? { pos: v.coverPreview, tilt: null } : null)
   const fabric = v.opts.body ?? C.brandLight
   const fold = useMemo(() => darker(fabric), [fabric])
-  const open = cover ? cover.pos / 100 : type === 'curtain' ? 0.9 : type === 'roller' ? 0.75 : 0
+  const open = cover ? cover.pos / 100 : defaultCoverPos(type) / 100
   const tilt = cover?.tilt != null ? cover.tilt / 100 : 1
   const left = useRef<THREE.Group>(null)
   const right = useRef<THREE.Group>(null)

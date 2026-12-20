@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import { deviceClass, isActive, lightColor, lightLevel } from '@/ha/derive'
 import type { HassEntity } from '@/ha/types'
 import { bindingsOf, ledOf, ledSource } from '@/model/bindings'
+import { coverState, defaultCoverPos } from '@/model/coverState'
 import { BEAM, gardenLightDimensions, gardenLightScale, isSlidingDoor, isWallOpening, SOLAR_LIGHT, treeScale } from '@/model/catalog'
 import { apertureOf, doorSides, isOutdoor, rectsOf, roomAt, WALL_H, WALL_T } from '@/model/geometry'
 import type { Item, ItemKind, Level, Rect, Room } from '@/model/types'
@@ -315,17 +316,16 @@ export interface SkyLight {
   strength: number
 }
 
-/** Light passing the window covering (0-1): covering type in Item.variant, openness from the linked shade motor (kit/devices.tsx > Shade). */
-function shadePass(win: Item, entities: Record<string, HassEntity>) {
+/** Light passing the window covering (0-1): covering type in Item.variant, openness from the linked shade motor or the local preview. */
+function shadePass(win: Item, entities: Record<string, HassEntity>, coverPreview: Record<string, number>) {
   const type = win.variant ?? 'curtain'
   if (type === 'none') return 1
-  const cover = bindingsOf(win)
+  const covers = bindingsOf(win)
     .map((id) => entities[id])
-    .find((e) => e?.entity_id.startsWith('cover.'))
-  const at = Number(cover?.attributes.current_position)
-  const pos = cover ? (Number.isFinite(at) ? at : cover.state === 'open' ? 100 : 0) / 100 : type === 'curtain' ? 0.9 : type === 'roller' ? 0.75 : 0
-  const t = Number(cover?.attributes.current_tilt_position)
-  const tilt = Number.isFinite(t) ? t / 100 : 1
+    .filter((e): e is HassEntity => Boolean(e) && e!.entity_id.startsWith('cover.'))
+  const c = coverState({ related: covers })
+  const pos = (c?.pos ?? coverPreview[win.id] ?? defaultCoverPos(type)) / 100
+  const tilt = c?.tilt != null ? c.tilt / 100 : 1
   if (type === 'curtain') return 0.12 + 0.88 * pos
   if (type === 'roller') return 0.08 + 0.92 * pos
   // venetian blind: passes between horizontal slats; zebra blind: through the sheer stripes
@@ -352,7 +352,7 @@ function roomReach(rects: Rect[]) {
  * indoor room. Power: sky level x opening area x what passes the covering; when the sun hits that side, the bounce of the
  * patch falling inside is added.
  */
-function daylightLights(level: Level, entities: Record<string, HassEntity>, sky: SkyLight): (RoomLight & { power: number })[] {
+function daylightLights(level: Level, entities: Record<string, HassEntity>, sky: SkyLight, coverPreview: Record<string, number>): (RoomLight & { power: number })[] {
   const out: (RoomLight & { power: number })[] = []
   for (const it of level.items) {
     if (it.kind !== 'window' && it.kind !== 'door' && it.kind !== 'garageDoor') continue
@@ -360,7 +360,7 @@ function daylightLights(level: Level, entities: Record<string, HassEntity>, sky:
     const { front, back } = doorSides(it, level.rooms)
     if (!a || !front || isOutdoor(front) || (back && !isOutdoor(back))) continue
     // A sliding glass door lets daylight in like a window, a little less while it is shut; a wall opening is always open
-    const pass = it.kind === 'window' ? shadePass(it, entities) : isWallOpening(it) || outerOpen(it, entities) ? 1 : isSlidingDoor(it) ? 0.85 : 0
+    const pass = it.kind === 'window' ? shadePass(it, entities, coverPreview) : isWallOpening(it) || outerOpen(it, entities) ? 1 : isSlidingDoor(it) ? 0.85 : 0
     if (pass <= 0) continue
     // Towards the room: the item's front (local +z)
     const inX = a.horizontal ? 0 : Math.sign(Math.sin(it.rot))
@@ -429,7 +429,7 @@ function outdoorRegion(level: Level, cx: number, cz: number, range: number, open
  * exterior doors give daylight. street: how far below the level its street is drawn (m; a flat, model/apartment.ts): lamps
  * standing on the street (onStreet) shine from down there, on the street only, with their height range lowered too.
  */
-export function computeRoomLights(level: Level, entities: Record<string, HassEntity>, night: boolean, sky?: SkyLight, street = 0, local: Record<string, true> = {}): RoomLight[] {
+export function computeRoomLights(level: Level, entities: Record<string, HassEntity>, night: boolean, sky?: SkyLight, street = 0, local: Record<string, true> = {}, coverPreview: Record<string, number> = {}): RoomLight[] {
   // drop: how far below the level the light is (m)
   const out: (RoomLight & { power: number; drop?: number })[] = []
   const dropOf = (it: Item) => (street && onStreet(level.rooms, it) ? street : 0)
@@ -631,7 +631,7 @@ export function computeRoomLights(level: Level, entities: Record<string, HassEnt
     : []
   const own = out.sort((a, b) => b.power - a.power).slice(0, HS_MAX - alarm.length)
   // Daylight after the lamps, before door spill
-  const day = (sky && !night && sky.level > 0.01 ? daylightLights(level, entities, sky) : []).sort((a, b) => b.power - a.power).slice(0, HS_MAX - alarm.length - own.length)
+  const day = (sky && !night && sky.level > 0.01 ? daylightLights(level, entities, sky, coverPreview) : []).sort((a, b) => b.power - a.power).slice(0, HS_MAX - alarm.length - own.length)
   const through = [...spills.values()].sort((a, b) => b.power - a.power).slice(0, HS_MAX - alarm.length - own.length - day.length)
   // Indoor light stays within its floor; outdoor light (street lamp, garden) is unlimited upwards (it falls on the roof). On
   // a flat's street the range is that far lower.

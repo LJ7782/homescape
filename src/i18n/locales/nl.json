@@ -2255,5 +2255,11 @@
  "{room}: press Enter to select it.": "{room}: druk op Enter om te selecteren.",
  "{value}%": "{value}%",
  "Ø {d} · can be oval": "Ø {d} · kan ovaal zijn",
- "⌥ or ⇧ + left drag": "⌥ of ⇧ + met links slepen"
+ "⌥ or ⇧ + left drag": "⌥ of ⇧ + met links slepen",
+  "gathers to the sides": "trekt naar de zijden",
+  "rolls down from the top": "rolt van boven naar beneden",
+  "sheer and opaque bands": "doorschijnende en ondoorzichtige banen",
+  "tilting slats": "kantelbare lamellen",
+  "Curtain opening": "Gordijnopening",
+  "Local preview only": "Alleen lokale voorvertoning (niet naar Home Assistant gestuurd)"
 }

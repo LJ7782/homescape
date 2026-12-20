@@ -2255,5 +2255,11 @@
  "{room}: press Enter to select it.": "{room}: Enterを押すと選択します。",
  "{value}%": "{value}%",
  "Ø {d} · can be oval": "Ø{d} · 楕円にもできます",
- "⌥ or ⇧ + left drag": "⌥ または ⇧ + 左ドラッグ"
+ "⌥ or ⇧ + left drag": "⌥ または ⇧ + 左ドラッグ",
+  "gathers to the sides": "両側に寄せて開く",
+  "rolls down from the top": "上部から下ろす",
+  "sheer and opaque bands": "透光・遮光のストライプ",
+  "tilting slats": "角度調整可能なスラット",
+  "Curtain opening": "カーテンの開閉",
+  "Local preview only": "ローカルプレビューのみ（Home Assistant には送信されません）"
 }

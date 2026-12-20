@@ -43,6 +43,8 @@ export interface Visual {
    */
   open?: number
   openParts?: number[]
+  /** Window covering: local opening percentage (0-100) when no cover motor is bound (model/coverPreview.ts). */
+  coverPreview?: number
 }
 
 export interface ItemOpts {

@@ -2255,5 +2255,11 @@
  "{room}: press Enter to select it.": "{room}: Enter를 누르면 선택합니다.",
  "{value}%": "{value}%",
  "Ø {d} · can be oval": "Ø {d} · 타원도 가능해요",
- "⌥ or ⇧ + left drag": "⌥ 또는 ⇧ + 왼쪽 드래그"
+ "⌥ or ⇧ + left drag": "⌥ 또는 ⇧ + 왼쪽 드래그",
+  "gathers to the sides": "양쪽으로 모아짐",
+  "rolls down from the top": "위에서 내려옴",
+  "sheer and opaque bands": "투명 및 불투명 줄무늬",
+  "tilting slats": "각도 조절 가능한 슬랫",
+  "Curtain opening": "커튼 열기",
+  "Local preview only": "로컬 미리보기만 (Home Assistant로 전송되지 않음)"
 }

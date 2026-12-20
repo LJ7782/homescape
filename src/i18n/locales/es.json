@@ -2255,5 +2255,11 @@
  "{room}: press Enter to select it.": "{room}: pulsa Intro para seleccionarla.",
  "{value}%": "{value} %",
  "Ø {d} · can be oval": "Ø {d} · puede ser oval",
- "⌥ or ⇧ + left drag": "⌥ o ⇧ + arrastrar con el izquierdo"
+ "⌥ or ⇧ + left drag": "⌥ o ⇧ + arrastrar con el izquierdo",
+  "gathers to the sides": "se recoge a los lados",
+  "rolls down from the top": "baja desde arriba",
+  "sheer and opaque bands": "bandas transparentes y opacas",
+  "tilting slats": "láminas inclinables",
+  "Curtain opening": "Apertura de cortina",
+  "Local preview only": "Solo vista previa local (no enviado a Home Assistant)"
 }

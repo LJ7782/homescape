@@ -1253,7 +1253,7 @@ export interface ItemPreset {
   kind: ItemKind
   label: string
   sub: string
-  extra: Partial<Pick<Item, 'len' | 'len2' | 'y' | 'variant' | 'mount' | 'fixed' | 'double' | 'sink' | 'dishwasher'>>
+  extra: Partial<Pick<Item, 'len' | 'len2' | 'y' | 'variant' | 'body' | 'mount' | 'fixed' | 'double' | 'sink' | 'dishwasher'>>
 }
 export const ITEM_PRESETS: ItemPreset[] = [
   { id: 'outdoorWallLight', kind: 'wallLight', label: t('Outdoor wall light'), sub: t('Lantern / sconce'), extra: { variant: 'traditional' } },
@@ -1262,6 +1262,11 @@ export const ITEM_PRESETS: ItemPreset[] = [
   { id: 'windowFixed', kind: 'window', label: t('Fixed window'), sub: t('does not open'), extra: { fixed: true } },
   // Two sashes opening from the middle, each with its own sensor; Opens / Double / Fixed in its card switches it
   { id: 'windowDouble', kind: 'window', label: t('Double window'), sub: t('opens on both sides'), extra: { double: true, len: 1.6 } },
+  // Window coverings: the same window with a shade type already chosen. A bound cover motor drives the opening %.
+  { id: 'curtainDrapes', kind: 'window', label: t('Drapes'), sub: t('gathers to the sides'), extra: { variant: 'curtain', body: '#eee3cc' } },
+  { id: 'curtainRoller', kind: 'window', label: t('Roller blind'), sub: t('rolls down from the top'), extra: { variant: 'roller', body: '#ffffff' } },
+  { id: 'curtainZebra', kind: 'window', label: t('Zebra blind'), sub: t('sheer and opaque bands'), extra: { variant: 'zebra', body: '#ffffff' } },
+  { id: 'curtainBlinds', kind: 'window', label: t('Venetian blind'), sub: t('tilting slats'), extra: { variant: 'blinds' } },
   // A sliding glass door (patio door): two glass panels, the width is set in its card
   { id: 'doorSliding', kind: 'door', label: t('Sliding glass door'), sub: t('slides open'), extra: { variant: 'sliding', len: SLIDING_DOOR.def } },
   // A passage cut into the wall with no door (an open plan with a wall stub, a hallway arch)
