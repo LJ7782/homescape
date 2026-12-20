@@ -28,6 +28,7 @@ import {
   toggle,
 } from '@/ha/actions'
 import { domainOf, isActive, isReading, lightColor, num, stateLabel, supportsBrightness, supportsColor, supportsColorTemp } from '@/ha/derive'
+import { useHa } from '@/ha/store'
 import type { HassEntity } from '@/ha/types'
 import { t, tc } from '@/i18n'
 import { AlarmControl } from './AlarmControl'
@@ -352,16 +353,27 @@ export function ValueControl({ e }: { e: HassEntity }) {
 }
 
 /**
- * Camera image: HA's entity_picture URL (camera_proxy, carries an access token) is proxied through the same origin and
- * refreshed every 10 seconds. No image in demo mode.
+ * Camera image: HA's entity_picture URL (camera_proxy, carries an access token) is refreshed every 10 seconds.
+ * entity_picture is usually a same-origin relative path like /api/camera_proxy/camera.xxx?token=...; when the app is
+ * NOT served by Home Assistant (e.g. opened from a separate host/port or a static server) that relative path would hit
+ * the wrong server and the image would be blank. Resolve it against the configured HA address so it works both
+ * same-origin and cross-origin. camera_proxy accepts the URL token alone, so no extra headers/cookies are needed.
+ * No image in demo mode.
  */
 export function CameraSnapshot({ e }: { e: HassEntity }) {
   const [tick, setTick] = useState(0)
+  const hassUrl = useHa((s) => s.settings.hassUrl)
   useEffect(() => {
     const id = setInterval(() => setTick((n) => n + 1), 10_000)
     return () => clearInterval(id)
   }, [])
-  const src = typeof e.attributes.entity_picture === 'string' ? e.attributes.entity_picture : null
-  if (!src) return <p className="grid aspect-video place-items-center rounded-xl bg-surface-2 text-[12px] text-ink-3">{t('No image')}</p>
+  const raw = typeof e.attributes.entity_picture === 'string' ? e.attributes.entity_picture : null
+  if (!raw) return <p className="grid aspect-video place-items-center rounded-xl bg-surface-2 text-[12px] text-ink-3">{t('No image')}</p>
+  // Resolve relative /api/... paths against the HA base; leave absolute URLs and demo/data URLs untouched.
+  let src = raw
+  if (raw.startsWith('/') && !raw.startsWith('//')) {
+    const base = (hassUrl || location.origin).replace(/\/$/, '')
+    src = base + raw
+  }
   return <img src={`${src}${src.includes('?') ? '&' : '?'}t=${tick}`} alt={String(e.attributes.friendly_name ?? t('Camera'))} className="aspect-video w-full rounded-xl bg-surface-2 object-cover" />
 }
