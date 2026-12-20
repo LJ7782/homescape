@@ -2261,5 +2261,7 @@
   "sheer and opaque bands": "przezroczyste i nieprzezroczyste paski",
   "tilting slats": "uchylne listwy",
   "Curtain opening": "Otwarcie zasłony",
-  "Local preview only": "Tylko podgląd lokalny (nie wysłano do Home Assistant)"
+  "Local preview only": "Tylko podgląd lokalny (nie wysłano do Home Assistant)",
+  "Nothing running": "Nic nie działa",
+  "Show in the home": "Pokaż w domu"
 }

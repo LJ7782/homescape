@@ -2261,5 +2261,7 @@
   "sheer and opaque bands": "doorschijnende en ondoorzichtige banen",
   "tilting slats": "kantelbare lamellen",
   "Curtain opening": "Gordijnopening",
-  "Local preview only": "Alleen lokale voorvertoning (niet naar Home Assistant gestuurd)"
+  "Local preview only": "Alleen lokale voorvertoning (niet naar Home Assistant gestuurd)",
+  "Nothing running": "Niets draait",
+  "Show in the home": "In het huis tonen"
 }

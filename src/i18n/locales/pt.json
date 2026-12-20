@@ -2261,5 +2261,7 @@
   "sheer and opaque bands": "faixas transparentes e opacas",
   "tilting slats": "lâminas inclináveis",
   "Curtain opening": "Abertura da cortina",
-  "Local preview only": "Apenas pré-visualização local (não enviado ao Home Assistant)"
+  "Local preview only": "Apenas pré-visualização local (não enviado ao Home Assistant)",
+  "Nothing running": "Nada em funcionamento",
+  "Show in the home": "Mostrar na casa"
 }

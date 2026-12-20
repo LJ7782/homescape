@@ -2261,5 +2261,7 @@
   "sheer and opaque bands": "透光・遮光のストライプ",
   "tilting slats": "角度調整可能なスラット",
   "Curtain opening": "カーテンの開閉",
-  "Local preview only": "ローカルプレビューのみ（Home Assistant には送信されません）"
+  "Local preview only": "ローカルプレビューのみ（Home Assistant には送信されません）",
+  "Nothing running": "稼働中のデバイスはありません",
+  "Show in the home": "部屋で表示"
 }

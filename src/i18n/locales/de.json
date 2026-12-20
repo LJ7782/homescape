@@ -2261,5 +2261,7 @@
   "sheer and opaque bands": "durchsichtige und deckende Streifen",
   "tilting slats": "kippbare Lamellen",
   "Curtain opening": "Vorhangöffnung",
-  "Local preview only": "Nur lokale Vorschau (nicht an Home Assistant gesendet)"
+  "Local preview only": "Nur lokale Vorschau (nicht an Home Assistant gesendet)",
+  "Nothing running": "Nichts läuft",
+  "Show in the home": "Im Zuhause anzeigen"
 }

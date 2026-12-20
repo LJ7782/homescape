@@ -2261,5 +2261,7 @@
   "sheer and opaque bands": "прозрачные и непрозрачные полосы",
   "tilting slats": "поворотные ламели",
   "Curtain opening": "Открытие шторы",
-  "Local preview only": "Только локальный предпросмотр (не отправляется в Home Assistant)"
+  "Local preview only": "Только локальный предпросмотр (не отправляется в Home Assistant)",
+  "Nothing running": "Ничего не работает",
+  "Show in the home": "Показать в доме"
 }

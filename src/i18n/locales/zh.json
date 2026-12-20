@@ -2261,5 +2261,7 @@
   "sheer and opaque bands": "透光与遮光条纹相间",
   "tilting slats": "叶片角度可调",
   "Curtain opening": "窗帘开合",
-  "Local preview only": "仅本地预览（未发送到 Home Assistant）"
+  "Local preview only": "仅本地预览（未发送到 Home Assistant）",
+  "Nothing running": "没有运行中的设备",
+  "Show in the home": "在房间中定位"
 }

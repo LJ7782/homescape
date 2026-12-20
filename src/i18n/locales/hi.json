@@ -2261,5 +2261,7 @@
   "sheer and opaque bands": "पारदर्शी और अस्पष्ट पट्टियाँ",
   "tilting slats": "झुकाने योग्य पट्टियाँ",
   "Curtain opening": "पर्दा खोलना",
-  "Local preview only": "केवल स्थानीय पूर्वावलोकन (Home Assistant को नहीं भेजा गया)"
+  "Local preview only": "केवल स्थानीय पूर्वावलोकन (Home Assistant को नहीं भेजा गया)",
+  "Nothing running": "कुछ नहीं चल रहा",
+  "Show in the home": "घर में दिखाएँ"
 }

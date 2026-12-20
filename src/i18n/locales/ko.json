@@ -2261,5 +2261,7 @@
   "sheer and opaque bands": "투명 및 불투명 줄무늬",
   "tilting slats": "각도 조절 가능한 슬랫",
   "Curtain opening": "커튼 열기",
-  "Local preview only": "로컬 미리보기만 (Home Assistant로 전송되지 않음)"
+  "Local preview only": "로컬 미리보기만 (Home Assistant로 전송되지 않음)",
+  "Nothing running": "실행 중인 기기가 없습니다",
+  "Show in the home": "집에서 표시"
 }
