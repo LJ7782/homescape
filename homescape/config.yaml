@@ -2,7 +2,7 @@ name: Homescape
 version: "0.6.1"
 slug: homescape
 description: Your home as a live 3D dollhouse in the Home Assistant sidebar
-url: https://github.com/muratozturkdev/homescape
+url: https://github.com/LJ7782/homescape
 arch:
   - aarch64
   - amd64
